@@ -1,0 +1,14 @@
+# Copy the entries you need into ~/.ssh/config. Values are placeholders.
+# BatchMode means a missing key fails fast instead of prompting.
+
+Host npu-a3-01
+    HostName 192.0.2.10
+    User your-account
+    IdentityFile ~/.ssh/id_ed25519
+    BatchMode yes
+    ConnectTimeout 15
+    ServerAliveInterval 30
+    # Reuse one connection for the many short ssh calls a verification makes.
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%r@%h:%p
+    ControlPersist 10m

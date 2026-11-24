@@ -1,0 +1,8 @@
+{
+  "machines": [
+    {
+      "alias": "npu-a3-01",
+      "host": { "ip": "192.0.2.10", "port": 22, "user": "your-account", "machine_type": "A3" }
+    }
+  ]
+}

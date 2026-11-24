@@ -1,0 +1,13 @@
+--- a/npu_top/probe.py
++++ b/npu_top/probe.py
+@@ -45,8 +45,8 @@
+ '''
+ 
+ INFRA_SCRIPT = r'''set +e
+-printf '__NFM_SECTION__disk\n'; df -P -B1 -x tmpfs -x devtmpfs -x overlay 2>/dev/null
+-printf '__NFM_SECTION__mounts\n'; if command -v findmnt >/dev/null 2>&1; then findmnt -J -o TARGET,SOURCE,FSTYPE,OPTIONS 2>/dev/null; else cat /proc/mounts 2>/dev/null; fi
++printf '__NFM_SECTION__disk\n'; timeout 5 df -P -B1 -x tmpfs -x devtmpfs -x overlay 2>/dev/null
++printf '__NFM_SECTION__mounts\n'; if command -v findmnt >/dev/null 2>&1; then timeout 5 findmnt -J -o TARGET,SOURCE,FSTYPE,OPTIONS 2>/dev/null; else cat /proc/mounts 2>/dev/null; fi
+ printf '__NFM_SECTION__docker\n'; if command -v docker >/dev/null 2>&1; then timeout 5 docker ps --no-trunc --format '{{json .}}' 2>&1; else printf 'unavailable\n'; fi
+ printf '__NFM_SECTION__docker_stats\n'; if command -v docker >/dev/null 2>&1; then timeout 10 docker stats --no-stream --format '{{json .}}' 2>/dev/null; fi
+ printf '__NFM_SECTION__docker_info\n'; if command -v docker >/dev/null 2>&1; then timeout 5 docker info --format '{{json .}}' 2>/dev/null; fi
